@@ -30,18 +30,33 @@ class DealerTransactionController extends Controller
         $dealers = Dealer::where('is_active', true)->orderBy('name')->get();
         return view('dealer-transactions.create', compact('dealers'));
     }
+    public function dealerDataAjax(DealerTransaction $dealerTransaction)
+    {
+        $dealerTransaction->load('dealer', 'stockItems', 'payments');
+       // dd($dealerTransaction->all());
+      //  return view('dealer-transactions.show', compact('dealerTransaction'));
+        return view('dealer-transactions.collect_payment', compact('dealerTransaction'));
+    }
+     public function collectPayment(DealerTransaction $dealerTransaction)
+    {
+       // dd("AAAAAAA");
+       /*  $sale->load('customer', 'saleItems.stockItem', 'payments');
+        return view('sales.collect_payment', compact('sale')); */
 
+          $dealerTransaction->load('dealer', 'stockItems', 'payments');
+        return view('dealer-transactions.collect_payment', compact('dealerTransaction'));
+    }
     public function store(Request $request)
     {
-        $request->validate([
+        $validatedData = $request->validate([
             'dealer_id'   => 'required|exists:dealers,id',
             'type'        => 'required|in:purchase,borrow',
-            'date'        => 'required|date',
+           // 'date'        => 'required|date',
             'due_date'    => 'nullable|date|after_or_equal:date',
-            'no_items'    => 'required|numeric|min:0',
+           // 'no_items'    => 'required|numeric|min:0',
             'paid_amount' => 'required|numeric|min:0',
             'notes'       => 'nullable|string',
-            'items'       => 'required|array|min:1',
+          //  'items'       => 'required|array|min:1',
             'items.*.imei1'         => 'required|string|digits:15|distinct',
             'items.*.imei2'         => 'nullable|string|digits:15',
             'items.*.brand'         => 'required|string|max:100',
@@ -49,9 +64,8 @@ class DealerTransactionController extends Controller
             'items.*.variant'       => 'nullable|string|max:100',
             'items.*.color'         => 'nullable|string|max:50',
             'items.*.cost_price'    => 'required|numeric|min:0',
-           // 'items.*.selling_price' => 'required|numeric|min:0',
+          // 'items.*.selling_price' => 'required|numeric|min:0',
         ]);
-
         DB::transaction(function () use ($request) {
             $totalAmount = collect($request->items)->sum('cost_price');
             $paidAmount  = (float) $request->paid_amount;
@@ -63,7 +77,7 @@ class DealerTransactionController extends Controller
                 'total_amount' => $totalAmount,
                 'paid_amount'  => $paidAmount,
                 'due_amount'   => $dueAmount,
-                'date'         => $request->date,
+                'date'         => now(),
                 'due_date'     => $request->due_date,
                 'notes'        => $request->notes,
             ]);
@@ -81,7 +95,7 @@ class DealerTransactionController extends Controller
                     'cost_price'          => $item['cost_price'],
                  //   'selling_price'       => $item['selling_price'],
                     'status'              => 'in_stock',
-                    'date_added'          => $request->date,
+                    'date_added'          => now(),
                 ]);
             }
 
@@ -96,7 +110,7 @@ class DealerTransactionController extends Controller
                     'transaction_id' => $txn->id,
                     'amount'         => $paidAmount,
                     'mode'           => $request->payment_mode ?? 'cash',
-                    'date'           => $request->date,
+                    'date'           => now(),
                     'notes'          => 'Initial payment on purchase',
                 ]);
             }

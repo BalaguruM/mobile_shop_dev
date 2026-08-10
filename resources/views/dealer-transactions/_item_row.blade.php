@@ -31,8 +31,8 @@
     </div>
     <div class="col-md-3">
         <label class="form-label form-label-sm">Price (₹) *</label>
-        <input type="number" name="items[{{ $i }}][cost_price]" class="form-control form-control-sm"
-               step="0.01" min="0" value="{{ old('items.'.$i.'.cost_price', $item['cost_price'] ?? '') }}" required>
+        <input type="text" name="items[{{ $i }}][cost_price]" class="form-control form-control-sm"
+               step="0.01" min="0" value="{{ old('items.'.$i.'.cost_price', $item['cost_price'] ?? '') }}" required oninput="this.value = this.value.replace(/[^0-9.]/g, '')">
     </div>
     <div class="col-md-2 d-flex align-items-end">
         @if($i > 0)

@@ -76,7 +76,15 @@
         <h4 class="mb-0"><i class="bi bi-cart-plus me-2"></i>New Sale</h4>
         <a href="{{ route('sales.index') }}" class="btn btn-outline-secondary btn-sm">← Back</a>
     </div>
-
+    @if ($errors->any())
+        <div class="alert alert-danger mt-3">
+            <ul class="mb-0">
+                @foreach ($errors->all() as $e)
+                    <li>{{ $e }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
     <form action="{{ route('sales.store') }}" method="POST" id="saleForm">
         @csrf
         <div class="row g-3">
@@ -131,7 +139,7 @@
                                 <option value="emi" {{ old('payment_mode') == 'emi' ? 'selected' : '' }}>EMI</option>
                             </select>
                         </div>
-                        <div class="mb-2">
+                       <div class="mb-2">
                             <label class="form-label form-label-sm">Invoice Type (GST)<span class="text-danger">*</span></label>
                             <div class="float-right toggleWrapper" style="float:right;">
                                 <input type="checkbox" data-typeid="1" id="gst" name="gst"
@@ -153,12 +161,12 @@
                         </div>
                         <div class="mb-2">
                             <label class="form-label form-label-sm">Discount (₹)</label>
-                            <input type="number" name="discount" id="discountInput" class="form-control form-control-sm"
+                            <input type="text" name="discount" id="discountInput" class="form-control form-control-sm"
                                 step="0.01" min="0" value="{{ old('discount', 0) }}" oninput="calcSaleTotal()">
                         </div>
                         <div class="mb-2">
                             <label class="form-label form-label-sm">Amount Paid (₹)</label>
-                            <input type="number" name="paid_amount" class="form-control form-control-sm" step="0.01"
+                            <input type="text" name="paid_amount" class="form-control form-control-sm" step="0.01"
                                 min="0" value="{{ old('paid_amount', 0) }}" required>
                         </div>
 
@@ -208,11 +216,11 @@
                                         <td><small>{{ $item->variant }}</small></td>
                                         <td><small>{{ $item->color }}</small></td>
                                         <td class="text-end">
-                                            <input type="number" name="selling_prices[{{ $item->id }}]"
+                                            <input type="text" name="selling_prices[{{ $item->id }}]"
                                                 class="form-control form-control-sm text-end price-input"
                                                 style="width:110px;display:inline-block" step="0.01" min="0"
                                                 value="{{ old('selling_prices.' . $item->id, $item->selling_price) }}"
-                                                oninput="calcSaleTotal()">
+                                                oninput="calcSaleTotal()" oninput="this.value = this.value.replace(/[^0-9.]/g, '')">
                                         </td>
                                     </tr>
                                 @empty
@@ -226,17 +234,6 @@
                 </div>
             </div>
         </div>
-
-        @if ($errors->any())
-            <div class="alert alert-danger mt-3">
-                <ul class="mb-0">
-                    @foreach ($errors->all() as $e)
-                        <li>{{ $e }}</li>
-                    @endforeach
-                </ul>
-            </div>
-        @endif
-
         <div class="mt-3">
             <button type="submit" class="btn btn-primary btn-lg">
                 <i class="bi bi-check-circle me-1"></i>Complete Sale

@@ -12,6 +12,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('customer_id')->nullable()->constrained()->nullOnDelete();
             $table->string('customer_name_override')->nullable();
+            $table->unsignedBigInteger('invoice_no')->unique()->nullable();
             $table->decimal('total_amount', 12, 2)->default(0);
             $table->decimal('discount', 12, 2)->default(0);
             $table->decimal('paid_amount', 12, 2)->default(0);

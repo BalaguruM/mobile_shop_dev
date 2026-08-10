@@ -1,0 +1,46 @@
+.form-cntl {
+    display: flex;
+    justify-content: flex-end;
+    width: auto;
+}
+
+.sap_exprt_btn {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    text-transform: uppercase;
+    font-weight: 500;
+    font-size: 14px;
+    background-color: #6200eb;
+    padding: 5px 17px;
+    color: #fff;
+    border-radius: 50px;
+    letter-spacing: 0.50px;
+    border: 0;
+    cursor: pointer;
+    margin-left: 10px;
+}
+
+.sap_exprt_btn:hover {
+    background-color: rgb(52, 19, 105);
+}
+
+.sap_exprt_btn i {
+    font-size: 20px;
+    padding-right: 5px;
+}
+
+.ytb-sap-export-progress {
+    background-color: transparent !important;
+
+}
+
+.ytb-sap-export-progress.popover {
+    border: none !important;
+    box-shadow: 2px 2px 14px 1px #979797;
+    width: 300px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}

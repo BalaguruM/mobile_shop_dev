@@ -69,6 +69,12 @@
                         @endif
                     </td>
                     <td><a href="{{ route('dealer-transactions.show', $txn) }}" class="btn btn-sm btn-outline-primary">View</a></td>
+                     <td>
+                        <a href="{{ route('dealer-transactions.collect', $txn) }}" class="btn btn-sm btn-outline-primary">Collect payment</a>
+                        <button type="button" class="mr-1 table-action-link dealerTblModel" title="view" data-id="{{ $txn->id }}">
+                            <span class="material-icons">open_in_new</span>
+                        </button>
+                    </td>
                 </tr>
                 @empty
                 <tr><td colspan="9" class="text-center text-muted py-4">No transactions found.</td></tr>
@@ -80,4 +86,36 @@
     <div class="card-footer">{{ $transactions->links() }}</div>
     @endif
 </div>
+@push('scripts')
+<script>
+    $(document).ready(function() {
+        $('.dealerTblModel').on('click', function() {
+            var saleId = $(this).data('id');
+            $.ajax({
+                type: "GET",
+                url: "{{ url('dealerDataAjax') }}/" + saleId,
+                dataType: "html",
+                success: function (response,textStatus,xhr) {
+                    if(xhr.status === 200) {
+                        $('.dealerModalData').html(response);
+                        var dealerModalEl = document.getElementById('dealerModal');
+                        if (dealerModalEl) {
+                            var dealerModal = new bootstrap.Modal(dealerModalEl);
+                            dealerModal.show();
+                        }
+                    } else {
+                        showtoast('Something went wrong.','now','tdanger', 5000);
+                    }
+                },
+                error: function (err) {
+                    if(err.status == 422) {
+                        showlaravelerrors(err.responseText);
+                        $('.extend-configuration-confirm').attr('disabled',false);
+                    }
+                }
+            });
+        });
+    });
+</script>
+@endpush
 @endsection

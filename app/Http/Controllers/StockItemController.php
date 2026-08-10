@@ -11,7 +11,6 @@ class StockItemController extends Controller
     public function index(Request $request)
     {
         $query = StockItem::with('dealer');
-
         if ($request->filled('search')) {
             $s = $request->search;
             $query->where(function ($q) use ($s) {
@@ -29,10 +28,35 @@ class StockItemController extends Controller
         }
 
         $items  = $query->latest()->paginate(25)->withQueryString();
-        $brands = StockItem::select('brand')->distinct()->orderBy('brand')->pluck('brand');
+        //$brands = StockItem::select('brand')->distinct()->orderBy('brand')->pluck('brand');
+        $brands = StockItem::select('id', 'brand','model','imei1')->distinct()->orderBy('brand')->get();
         return view('stock.index', compact('items', 'brands'));
     }
+    public function filter(Request $request) {
+        $brand = $request->brand;
+        $query = StockItem::with('dealer');
+        if ($request->filled('search')) {
+            $s = $request->search;
+            $query->where(function ($q) use ($s) {
+                $q->where('imei1', 'like', "%$s%")
+                  ->orWhere('imei2', 'like', "%$s%")
+                  ->orWhere('brand', 'like', "%$s%")
+                  ->orWhere('model', 'like', "%$s%");
+            });
+        }
+        if ($request->filled('status')) {
+            $query->where('status', $request->status);
+        }
+        if ($request->filled('brand')) {
+            $query->where('brand', $request->brand);
+        }
 
+        $items  = $query->latest()->paginate(25)->withQueryString();
+       // $brands = StockItem::select('brand')->distinct()->orderBy('brand')->pluck('brand');
+        $brands = StockItem::select('id', 'brand','model','imei1')->where('brand', '=', $brand)->distinct()->orderBy('brand')->get();
+        dd($brands);
+        return view('stock.index', compact('items', 'brands'));
+    }
     public function create()
     {
         $dealers = Dealer::where('is_active', true)->orderBy('name')->get();

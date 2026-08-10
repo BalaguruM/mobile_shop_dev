@@ -4,7 +4,15 @@
 @section('content')
 <div class="d-flex justify-content-between align-items-center mb-4">
     <h4 class="mb-0"><i class="bi bi-speedometer2 me-2"></i>Dashboard</h4>
-    <span class="text-muted">{{ now()->format('d M Y') }}</span>
+    <div class="d-flex align-items-center gap-3">
+        <span class="text-muted">{{ now()->format('d M Y') }}</span>
+        <form method="POST" action="{{ route('logout') }}">
+            @csrf
+            <button type="submit" class="btn btn-sm btn-outline-danger">
+                <i class="bi bi-box-arrow-right me-1"></i>Logout
+            </button>
+        </form>
+    </div>
 </div>
 
 <!-- Stats Row -->

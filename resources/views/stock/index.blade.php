@@ -23,10 +23,10 @@
                 </select>
             </div>
             <div class="col-md-2">
-                <select name="brand" class="form-select form-select-sm">
+                <select name="brand" class="form-select form-select-sm brand-filter">
                     <option value="">All Brands</option>
                     @foreach($brands as $b)
-                    <option value="{{ $b }}" {{ request('brand')==$b?'selected':'' }}>{{ $b }}</option>
+                    <option value="{{ $b->brand }}" {{ request('brand')==$b?'selected':'' }}>{{ $b->brand }}</option>
                     @endforeach
                 </select>
             </div>
@@ -39,7 +39,7 @@
 </div>
 
 <div class="card">
-    <div class="table-responsive">
+    <div class="table-responsive stock-tbl">
         <table class="table table-hover align-middle mb-0">
             <thead class="table-light">
                 <tr>
@@ -87,4 +87,33 @@
     <div class="card-footer">{{ $items->links() }}</div>
     @endif
 </div>
+<script type="text/javascript">
+    $('.brand-filter').on('change', function() {
+        let brand = $(this).val();
+        $.ajax({
+            url: "{{ route('stock.filter') }}",
+            type: "POST",
+            cache: false,
+            async:false,
+            headers: {
+                'X-CSRF-TOKEN': '{{csrf_token()}}',
+                'Accept': 'application/json'
+            },
+            data: {
+                '_token' : '{{csrf_token()}}',
+                brand : brand,/* 
+                billingtypeid:$billingtype,
+                configurationwef:configurationwef,
+                effectiveuntill:effectiveuntill */
+            },
+            success: function (response,textStatus,xhr) {
+                if(response == 'error')
+                {
+                    $error = 1;
+                    showtoast('Given configuration period collides with another configuration, Please change configuration period & try again','now','tdanger', 5000);
+                }
+            }
+        });
+    });
+</script>
 @endsection

@@ -1,0 +1,131 @@
+.alert-custom {
+    background-color: #f0f9ff !important;
+    border-color: #cce5ff !important;
+    color: #007bff !important;
+    border-radius: 4px !important;
+    padding: 15px !important;
+    font-size: 1rem !important;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1) !important;
+    transition: all 0.3s ease !important;
+    display: inline-block !important;
+}
+
+.alert-custom:hover {
+    background-color: #e6f7ff !important;
+}
+
+.alert-custom .fa-info-circle {
+    color: #17a2b8 !important;
+    font-size: 20px !important;
+    margin-right: 10px !important;
+}
+
+.alert-custom .alert-text {
+    display: inline-block !important;
+    vertical-align: middle !important;
+}
+
+.elfinder-cwd-wrapper {
+    overscroll-behavior: contain !important;
+    touch-action: pan-y !important;
+    overflow-y: auto !important;
+    background-color: #fff !important;
+    -webkit-backface-visibility: hidden !important;
+    backface-visibility: hidden !important;
+}
+
+.elfinder-cwd {
+    background-color: #fff !important;
+    opacity: 1 !important;
+}
+
+.elfinder-cwd-file {
+    pointer-events: auto !important;
+    user-select: auto !important;
+}
+
+.progress_bar {
+    width: 25%;
+}
+
+.progress {
+    border-radius: 25px;
+}
+
+#elfinder {
+    width: auto;
+    height: auto;
+}
+
+#elfinder .ui-widget-header {
+    font-weight: bold;
+    background-color: #6200eb !important;
+    background: #6200eb !important;
+    color: white;
+}
+
+.manage_user_document {
+    margin-bottom: 20px !important;
+    margin-left: 800px !important;
+}
+
+table.fixedHeader-floating {
+    position: fixed !important;
+    background-color: white;
+    z-index: 8;
+    margin-top: 0 !important;
+}
+
+.tble-actn {
+    width: 110px !important;
+}
+
+.modal-backdrop.show {
+    z-index: auto !important;
+}
+
+.revoke-user-modal {
+    margin-top: 123px !important;
+}
+.modal-dialog {
+    margin-top: 88px !important;
+}
+
+#files_list {
+    max-height: 400px; 
+    overflow-y: auto;
+    padding: 0;
+}
+
+.file-item {
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.file-item:hover {
+    background-color: #00e3ebd3 ;
+}
+
+.view-files-modal .modal-header .modal-title {
+    width: 100%;
+  }
+
+  .elfinder-cwd-view-th-perm,
+  .elfinder-cwd-view-td-perm {
+      display: none !important;
+  }
+.elfinder-cwd-fixheader td.elfinder-col-perm{
+    display: none !important;
+}  
+
+.elfinder-cwd-filename {
+    white-space: normal !important;
+    word-wrap: break-word !important;
+}
+label[for="elfinder-elfinderSearchMime"] {
+    display: none !important;
+  }
+  
+  .ui-icon-minusthick{
+    display: none !important;
+  }

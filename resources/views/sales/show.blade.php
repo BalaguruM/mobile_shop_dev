@@ -5,7 +5,7 @@
 <div class="d-flex justify-content-between align-items-center mb-3">
     <h4 class="mb-0">Sale #{{ $sale->id }} — {{ $sale->customer_label }}</h4>
     <div>
-        <button onclick="window.print()" class="btn btn-outline-secondary btn-sm"><i class="bi bi-printer me-1"></i>Print</button>
+        <button id="{{ $sale->id }}" class="btn btn-outline-secondary btn-sm print-sale"><i class="bi bi-printer me-1"></i>Print</button>
         <a href="{{ route('sales.index') }}" class="btn btn-outline-secondary btn-sm">← Back</a>
     </div>
 </div>
@@ -14,60 +14,41 @@
     <div class="col-md-4">
         <div class="card">
             <div class="card-body">
+                
                 <table class="table table-sm mb-0">
-                    <tr><th>Customer</th><td>{{ $sale->customer_label }}</td></tr>
-                    @if($sale->customer)
-                    <tr><th>Phone</th><td>{{ $sale->customer->phone ?? '—' }}</td></tr>
-                    @endif
-                    <tr><th>Date</th><td>{{ $sale->date->format('d M Y') }}</td></tr>
-                    <tr><th>Payment Mode</th><td>{{ ucfirst($sale->payment_mode) }}</td></tr>
-                    <tr><th>Discount</th><td>₹{{ number_format($sale->discount, 2) }}</td></tr>
-                    <tr><th>Total</th><td><strong>₹{{ number_format($sale->total_amount, 2) }}</strong></td></tr>
-                    <tr><th>Paid</th><td class="text-success">₹{{ number_format($sale->paid_amount, 2) }}</td></tr>
-                    <tr><th>Due</th><td class="{{ $sale->due_amount > 0 ? 'text-danger fw-bold' : 'text-success' }}">₹{{ number_format($sale->due_amount, 2) }}</td></tr>
-                    @if($sale->due_date)
-                    <tr><th>Due Date</th><td>{{ $sale->due_date->format('d M Y') }}</td></tr>
-                    @endif
+                    <tr><th>Customer</th>
+                    
+                    <th>Phone</th>
+                   
+                    <th>Date</th>
+                    <th>Payment Mode</th>
+                    <th>Discount</th>
+                    <th>Total</th>
+                    <th>Paid</th>
+                    <th>Due</th>
+               
+                    </tr>
+                    <tr>
+                        <td>{{ $sale->customer_label }}</td>
+                        @if($sale->customer)
+                        <td>{{ $sale->customer->phone ?? '—' }}</td>
+                         @endif
+                         <td>{{ $sale->date->format('d M Y') }}</td>
+                         <td>{{ ucfirst($sale->payment_mode) }}</td>
+                         <td>₹{{ number_format($sale->discount, 2) }}</td>
+                         <td><strong>₹{{ number_format($sale->total_amount, 2) }}</strong></td>
+                         <td class="{{ $sale->due_amount > 0 ? 'text-danger fw-bold' : 'text-success' }}">₹{{ number_format($sale->due_amount, 2) }}</td>
+                        
+
+                    </tr>
+                   
                 </table>
             </div>
         </div>
     </div>
 
-    @if($sale->due_amount > 0)
-    <div class="col-md-4">
-        <div class="card border-warning">
-            <div class="card-header">Collect Payment</div>
-            <div class="card-body">
-                <form action="{{ route('sales.pay', $sale) }}" method="POST">
-                    @csrf
-                    <div class="mb-2">
-                        <label class="form-label form-label-sm">Amount (₹)</label>
-                        <input type="number" name="amount" class="form-control form-control-sm" step="0.01" min="0.01"
-                               max="{{ $sale->due_amount }}" required>
-                    </div>
-                    <div class="mb-2">
-                        <label class="form-label form-label-sm">Mode</label>
-                        <select name="mode" class="form-select form-select-sm">
-                            <option value="cash">Cash</option>
-                            <option value="upi">UPI</option>
-                            <option value="card">Card</option>
-                            <option value="bank_transfer">Bank Transfer</option>
-                        </select>
-                    </div>
-                    <div class="mb-2">
-                        <label class="form-label form-label-sm">Date</label>
-                        <input type="date" name="date" class="form-control form-control-sm" value="{{ date('Y-m-d') }}" required>
-                    </div>
-                    <div class="mb-2">
-                        <label class="form-label form-label-sm">Notes</label>
-                        <input type="text" name="notes" class="form-control form-control-sm">
-                    </div>
-                    <button class="btn btn-warning btn-sm w-100">Collect Payment</button>
-                </form>
-            </div>
-        </div>
-    </div>
-    @endif
+
+    
 </div>
 
 <!-- Items Sold -->
@@ -126,4 +107,43 @@
     </div>
 </div>
 @endif
+
+@push('scripts')
+<script>
+    $(document).ready(function() {
+        $('.print-sale').on('click', function() {
+            var saleId = $(this).attr('id');
+            alert('Sale ID: ' + saleId); // For testing purposes
+            $.ajax({
+                type: "POST",
+                url: "{{ url('print-sale') }}",
+                data: {
+                    '_token': $('meta[name="csrf-token"]').attr('content'),
+                    'sale_id': saleId
+                },
+                dataType: "html",
+                success: function (response,textStatus,xhr) {
+                    if(xhr.status === 200) {
+                        alert(response);
+                       /*  $('.dealerModalData').html(response);
+                        var dealerModalEl = document.getElementById('dealerModal');
+                        if (dealerModalEl) {
+                            var dealerModal = new bootstrap.Modal(dealerModalEl);
+                            dealerModal.show();
+                        } */
+                    } else {
+                        showtoast('Something went wrong.','now','tdanger', 5000);
+                    }
+                },
+                error: function (err) {
+                    if(err.status == 422) {
+                        showlaravelerrors(err.responseText);
+                        $('.extend-configuration-confirm').attr('disabled',false);
+                    }
+                }
+            });
+        });
+    });
+</script>
+@endpush
 @endsection

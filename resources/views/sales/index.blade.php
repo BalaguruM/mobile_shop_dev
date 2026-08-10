@@ -75,6 +75,12 @@
                         @endif
                     </td>
                     <td><a href="{{ route('sales.show', $sale) }}" class="btn btn-sm btn-outline-primary">View</a></td>
+                    <td>
+                        <a href="{{ route('sales.collect', $sale) }}" class="btn btn-sm btn-outline-primary">Collect payment</a>
+                        <button type="button" class="mr-1 table-action-link saleTblModel" title="view" data-id="{{ $sale->id }}">
+                            <span class="material-icons">eye</span>
+                        </button>
+                    </td>
                 </tr>
                 @empty
                 <tr><td colspan="9" class="text-center text-muted py-4">No sales found.</td></tr>
@@ -86,4 +92,37 @@
     <div class="card-footer">{{ $sales->links() }}</div>
     @endif
 </div>
+
+@push('scripts')
+<script>
+    $(document).ready(function() {
+        $('.saleTblModel').on('click', function() {
+            var saleId = $(this).data('id');
+            $.ajax({
+                type: "GET",
+                url: "{{ url('saleDataAjax') }}/" + saleId,
+                dataType: "html",
+                success: function (response,textStatus,xhr) {
+                    if(xhr.status === 200) {
+                        $('.saleModalData').html(response);
+                        var saleModalEl = document.getElementById('saleModal');
+                        if (saleModalEl) {
+                            var saleModal = new bootstrap.Modal(saleModalEl);
+                            saleModal.show();
+                        }
+                    } else {
+                        showtoast('Something went wrong.','now','tdanger', 5000);
+                    }
+                },
+                error: function (err) {
+                    if(err.status == 422) {
+                        showlaravelerrors(err.responseText);
+                        $('.extend-configuration-confirm').attr('disabled',false);
+                    }
+                }
+            });
+        });
+    });
+</script>
+@endpush
 @endsection

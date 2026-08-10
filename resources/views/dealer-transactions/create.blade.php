@@ -40,7 +40,7 @@
                     </div>
                     <div class="mb-3">
                         <label class="form-label">Amount Paid Now (₹)</label>
-                        <input type="number" name="paid_amount" class="form-control" step="0.01" min="0" value="{{ old('paid_amount', 0) }}" required>
+                        <input type="text" name="paid_amount" class="form-control" step="0.01" min="0" value="{{ old('paid_amount', 0) }}" required oninput="this.value = this.value.replace(/[^0-9.]/g, '')">
                     </div>
                     <div class="mb-3">
                         <label class="form-label">Payment Mode</label>
@@ -174,7 +174,7 @@ function itemRowHtml(i) {
         </div>
         <div class="col-md-3">
             <label class="form-label form-label-sm">Price (₹)*</label>
-            <input type="number" name="items[${i}][cost_price]" class="form-control form-control-sm" step="0.01" min="0" required>
+            <input type="number" name="items[${i}][cost_price]" class="form-control form-control-sm" step="0.01" min="0" oninput="this.value = this.value.replace(/[^0-9.]/g, '')">
         </div>
         <div class="col-md-2 d-flex align-items-end">
             <button type="button" class="btn btn-sm btn-outline-danger w-100" onclick="removeItem(${i})">

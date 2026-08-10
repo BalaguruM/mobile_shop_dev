@@ -48,14 +48,14 @@
     </div>
     <div class="col-md-4">
         <label class="form-label">Cost Price (₹) <span class="text-danger">*</span></label>
-        <input type="number" name="cost_price" class="form-control @error('cost_price') is-invalid @enderror"
-               step="0.01" min="0" value="{{ old('cost_price', $stock->cost_price ?? '') }}" required>
+        <input type="text" name="cost_price" class="form-control @error('cost_price') is-invalid @enderror"
+               step="0.01" min="0" value="{{ old('cost_price', $stock->cost_price ?? '') }}" required oninput="this.value = this.value.replace(/[^0-9.]/g, '')">
         @error('cost_price')<div class="invalid-feedback">{{ $message }}</div>@enderror
     </div>
     <div class="col-md-4">
         <label class="form-label">Selling Price (₹) <span class="text-danger">*</span></label>
-        <input type="number" name="selling_price" class="form-control @error('selling_price') is-invalid @enderror"
-               step="0.01" min="0" value="{{ old('selling_price', $stock->selling_price ?? '') }}" required>
+        <input type="text" name="selling_price" class="form-control @error('selling_price') is-invalid @enderror"
+               step="0.01" min="0" value="{{ old('selling_price', $stock->selling_price ?? '') }}" required oninput="this.value = this.value.replace(/[^0-9.]/g, '')">
         @error('selling_price')<div class="invalid-feedback">{{ $message }}</div>@enderror
     </div>
     <div class="col-md-4">
