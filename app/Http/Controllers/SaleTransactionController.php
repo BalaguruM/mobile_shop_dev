@@ -3,12 +3,13 @@
 namespace App\Http\Controllers;
 
 use Mpdf\Mpdf;
-use App\Models\Customer;
 use App\Models\Payment;
 use App\Models\SaleItem;
-use App\Models\SaleTransaction;
+use App\Models\Customer;
 use App\Models\StockItem;
+use App\Models\ShopDetail;
 use Illuminate\Http\Request;
+use App\Models\SaleTransaction;
 use Illuminate\Support\Facades\DB;
 
 class SaleTransactionController extends Controller
@@ -74,11 +75,17 @@ class SaleTransactionController extends Controller
             $paidAmount  = (float) $request->paid_amount;
             $dueAmount   = max(0, $grandTotal - $paidAmount);
 
+            $lastInvoice = SaleTransaction::where('gst', 0)->orderBy('id', 'desc')->first();
+            $invoice_no = $lastInvoice ? $lastInvoice->invoice_number + 1 : 1;
+            if($gst == 1) {
+                $lastInvoice = SaleTransaction::where('gst', 1)->orderBy('id', 'desc')->first();
+            $invoice_number = $lastInvoice ? $lastInvoice->invoice_number + 1 : 1;
+            $invoice_no = 'A - '.$invoice_number;
+            }
             $sale = SaleTransaction::create([
-                'customer_id'             => $request->customer_type === 'existing' ? $request->customer_id : null,
+                'customer_id123'             => $request->customer_type === 'existing' ? $request->customer_id : null,
                 'customer_name_override'  => $request->customer_type === 'walkin' ? ($request->customer_name_override ?? 'Walk-in') : null,
                 'total_amount'            => $netTotal,
-                'invoice_number'          => $netTotal,
                 'discount'                => $discount,
                 'paid_amount'             => $paidAmount,
                 'due_amount'              => $dueAmount,
@@ -86,6 +93,8 @@ class SaleTransactionController extends Controller
                 'date'                    => now(),
                 'due_date'                => $request->due_date,
                 'notes'                   => $request->notes,
+                'invoice_number'          => $invoice_no,
+                'gst'                     => $gst,
             ]);
 
             foreach ($request->items as $itemId) {
@@ -164,20 +173,28 @@ class SaleTransactionController extends Controller
 
         return back()->with('success', 'Payment recorded.');
     }
-    public function printSale(Request $request, SaleTransaction $sale) {
-        $html = "AAAAAAAA";
+    public function printSale(Request $request) {
+        $saleId = $request->saleId;
+        $sale = SaleTransaction::find($saleId);
+        $shop = ShopDetail::first();
+       // dd($shop);
+        $html = view('sales.print', compact('sale', 'shop'))->render();
        // dd("A");
         /* $fontDirectory=public_path('assets/fonts/muli');
         $defaultConfig = (new ConfigVariables())->getDefaults();
         $fontDirs = $defaultConfig['fontDir'];
         $defaultFontConfig = (new FontVariables())->getDefaults();
         $fontData = $defaultFontConfig['fontdata']; */
-        $fname = "sale_".$sale->id."_".time().".pdf";
+        $fname = "app/sales/sale_".$saleId."_".time().".pdf";
         //dd($fontData);
         $pdf= new Mpdf();
         $pdf->AddPage();
         $pdf->useSubstitutions = true;
         $pdf->writeHTML($html);
-        $pdf->Output(storage_path($fname) , 'F');
+       return $pdf->Output(storage_path($fname) , 'F');
+     /*    $pdf->Output(storage_path('app/sales/sale_' . $saleId . '_' . time() . '.pdf'), 'F'); 
+        // save
+return $pdf->Output('sale_' . $saleId . '.pdf', 'I') ? response($pdf->Output('', 'I'), 200)
+    ->header('Content-Type', 'application/pdf') : null; */ // or just call Output('I') separately
     }
 }

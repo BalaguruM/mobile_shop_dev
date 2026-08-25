@@ -2,7 +2,6 @@
 @if($sale->due_amount > 0)
     <div class="col-md-12">
         <div class="card border-warning">
-            <div class="card-header">Collect Payment</div>
             <div class="card-body">
                 <form action="{{ route('sales.pay', $sale) }}" method="POST">
                     @csrf

@@ -4,8 +4,8 @@
 @section('content')
 <div class="d-flex justify-content-between align-items-center mb-3">
     <h4 class="mb-0">Sale #{{ $sale->id }} — {{ $sale->customer_label }}</h4>
-    <div>
-        <button id="{{ $sale->id }}" class="btn btn-outline-secondary btn-sm print-sale"><i class="bi bi-printer me-1"></i>Print</button>
+    <div> 
+ <button id="{{ $sale->id }}" class="btn btn-outline-secondary btn-sm print-sale"><i class="bi bi-printer me-1"></i>Print</button>  
         <a href="{{ route('sales.index') }}" class="btn btn-outline-secondary btn-sm">← Back</a>
     </div>
 </div>
@@ -107,24 +107,25 @@
     </div>
 </div>
 @endif
-
-@push('scripts')
 <script>
     $(document).ready(function() {
+         var csrfToken = "{{ csrf_token() }}";
         $('.print-sale').on('click', function() {
             var saleId = $(this).attr('id');
-            alert('Sale ID: ' + saleId); // For testing purposes
             $.ajax({
                 type: "POST",
                 url: "{{ url('print-sale') }}",
+                headers: {
+                        'X-CSRF-TOKEN': csrfToken,
+                        'Accept': 'application/json'
+                },
                 data: {
-                    '_token': $('meta[name="csrf-token"]').attr('content'),
-                    'sale_id': saleId
+                    _token: csrfToken,
+                    saleId: saleId,
                 },
                 dataType: "html",
                 success: function (response,textStatus,xhr) {
                     if(xhr.status === 200) {
-                        alert(response);
                        /*  $('.dealerModalData').html(response);
                         var dealerModalEl = document.getElementById('dealerModal');
                         if (dealerModalEl) {
@@ -145,5 +146,4 @@
         });
     });
 </script>
-@endpush
 @endsection

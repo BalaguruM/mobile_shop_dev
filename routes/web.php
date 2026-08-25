@@ -40,8 +40,9 @@ Route::middleware('auth')->group(function () {
         ->name('sales.pay');
     Route::get('saleDataAjax/{sale}', [SaleTransactionController::class, 'saleDataAjax'])
         ->name('saleDataAjax');
+ 
     Route::post('print-sale', [SaleTransactionController::class, 'printSale'])
-        ->name('print-sale');
+   ->name('print-sale');
     Route::post('stock-filter', [StockItemController::class, 'filter'])
         ->name('stock.filter');
    Route::get('salescollect/{sale}', [SaleTransactionController::class, 'collectPayment'])

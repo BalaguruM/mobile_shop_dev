@@ -21,6 +21,7 @@ class DealerTransactionController extends Controller
             $query->where('due_amount', '>', 0);
         }
         $transactions = $query->latest('date')->paginate(20)->withQueryString();
+        //dd($transactions->all());
         $dealers = Dealer::orderBy('name')->get();
         return view('dealer-transactions.index', compact('transactions', 'dealers'));
     }

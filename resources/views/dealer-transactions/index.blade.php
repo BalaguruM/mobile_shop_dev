@@ -68,12 +68,12 @@
                         @else —
                         @endif
                     </td>
-                    <td><a href="{{ route('dealer-transactions.show', $txn) }}" class="btn btn-sm btn-outline-primary">View</a></td>
-                     <td>
-                        <a href="{{ route('dealer-transactions.collect', $txn) }}" class="btn btn-sm btn-outline-primary">Collect payment</a>
-                        <button type="button" class="mr-1 table-action-link dealerTblModel" title="view" data-id="{{ $txn->id }}">
-                            <span class="material-icons">open_in_new</span>
-                        </button>
+                    <td>
+                        <a href="{{ route('dealer-transactions.show', $txn) }}" class="btn btn-sm btn-outline-primary">View</a>
+                         @if($txn->due_amount > 0)
+                        <a class="btn btn-sm btn-outline-primary dealerTblModel" title="view" data-id="{{ $txn->id }}">Pay
+                        </a>
+                        @endif
                     </td>
                 </tr>
                 @empty
@@ -90,10 +90,10 @@
 <script>
     $(document).ready(function() {
         $('.dealerTblModel').on('click', function() {
-            var saleId = $(this).data('id');
+            var dealerId = $(this).data('id');
             $.ajax({
                 type: "GET",
-                url: "{{ url('dealerDataAjax') }}/" + saleId,
+                url: "{{ url('dealerDataAjax') }}/" +dealerId,
                 dataType: "html",
                 success: function (response,textStatus,xhr) {
                     if(xhr.status === 200) {
