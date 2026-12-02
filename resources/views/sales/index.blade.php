@@ -74,12 +74,11 @@
                         @else —
                         @endif
                     </td>
-                    <td><a href="{{ route('sales.show', $sale) }}" class="btn btn-sm btn-outline-primary">View</a></td>
-                    <td>
-                        <a href="{{ route('sales.collect', $sale) }}" class="btn btn-sm btn-outline-primary">Collect payment</a>
-                        <button type="button" class="mr-1 table-action-link saleTblModel" title="view" data-id="{{ $sale->id }}">
-                            <span class="material-icons">eye</span>
-                        </button>
+                    <td><a href="{{ route('sales.show', $sale) }}" class="btn btn-sm btn-outline-primary">View</a> 
+                        @if($sale->due_amount > 0)
+                        <a class="btn btn-sm btn-outline-primary saleTblModel" title="view" data-id="{{ $sale->id }}">Pay
+                        </a>
+                        @endif
                     </td>
                 </tr>
                 @empty

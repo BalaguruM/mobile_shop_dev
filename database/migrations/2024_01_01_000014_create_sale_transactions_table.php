@@ -21,6 +21,8 @@ return new class extends Migration
             $table->date('date');
             $table->date('due_date')->nullable();
             $table->text('notes')->nullable();
+            $table->string('invoice_number')->nullable();
+            $table->boolean('gst')->nullable();
             $table->timestamps();
         });
     }

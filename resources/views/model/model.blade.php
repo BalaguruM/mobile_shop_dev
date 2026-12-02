@@ -18,7 +18,7 @@
     <div class="modal-dialog modal-md">
         <div class="modal-content">
             <div class="modal-header cust-modal-header modal-header-edit">
-                <h5 class="modal-title pl-0" id="dealerModalLabel">Collect Payment</h5>
+                <h5 class="modal-title pl-0" id="dealerModalLabel">Record Payment</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body p-2 dealerModalData">
